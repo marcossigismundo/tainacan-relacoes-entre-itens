@@ -1,0 +1,23 @@
+/* Herda fonte e cores do tema. Para ajustar, sobrescreva as variáveis em .tcex. */
+.tcex {
+	--tcex-coluna: 8.5rem;
+	--tcex-linha: color-mix(in srgb, currentColor 20%, transparent);
+	margin-block: 3rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--tcex-linha);
+}
+.tcex__titulo { margin: 0 0 1.25rem; font-size: 1.5rem; }
+.tcex__grupo { margin-bottom: 2rem; }
+.tcex__grupo h3 { margin: 0 0 .75rem; font-size: 1.05rem; }
+.tcex__grupo ul {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(var(--tcex-coluna), 1fr));
+	gap: 1rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.tcex__grupo li { margin: 0; }
+.tcex__grupo li a { display: block; font-size: .9rem; line-height: 1.35; }
+.tcex__grupo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: .4rem; }
+.tcex__grupo p { margin: .75rem 0 0; font-size: .9rem; }
