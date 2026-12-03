@@ -1,0 +1,133 @@
+<title>Relações no Tainacan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, shown to colleagues on a projector
+   IDEA one wiring key read across three collections
+   PICTURE three diagrams on the same grid, so only the wiring changes
+   COLOUR white, ink, blue = direct link, magenta = shared term
+   TYPE Red Hat Display + Red Hat Text
+   LAYOUT title, key row, three columns; stacked on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1220);--ink:light-dark(#141a2a,#eef1f8);--soft:light-dark(#566074,#a9b3c7);--line:light-dark(#d9dee8,#2b3550);--key:light-dark(#f2f5fb,#151c30);--dir:light-dark(#1f4fd8,#86a8ff);--term:light-dark(#c01863,#ff8abb)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1400px;margin:auto}
+header{padding-block:22px 16px}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(30px,3.2vw,42px);font-weight:700}
+h2{font-size:25px;font-weight:700}
+h3{font-size:17px;font-weight:600;letter-spacing:0}
+p{margin:0}
+.key{background:var(--key);padding-block:16px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:48px}
+.key p{color:var(--soft);font-size:15px;margin-top:4px}
+.key svg{display:block;width:150px;height:30px;margin-bottom:8px}
+main{padding-block:22px 14px}
+article{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:11px}
+.how{color:var(--soft);margin-top:3px}
+figure{margin:0}
+figure svg{display:block;width:100%;max-width:400px;height:auto}
+.num{border-top:1px solid var(--line);padding-top:10px}
+.num b{font:700 24px/1.1 "Red Hat Display",system-ui,sans-serif}
+.num span{color:var(--soft);font-size:15px;display:block}
+.fact h3{margin-bottom:2px}
+.fact p{font-size:15px}
+footer{color:var(--soft);font-size:13px;padding-block:2px 18px}
+svg text{font-family:"Red Hat Text",system-ui,sans-serif;fill:var(--ink);text-anchor:middle;font-size:14px}
+svg .t{font-weight:600}
+svg .s{fill:var(--soft);font-size:13px}
+svg .l{fill:var(--dir);font-size:13px;font-weight:500}
+svg .start{text-anchor:start}
+.box{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.out{fill:none;stroke:var(--soft);stroke-width:1.2}
+.auth{fill:var(--dir)}
+svg .on{fill:var(--bg)}
+svg .sm{font-size:13px}
+.pill{fill:var(--bg);stroke:var(--term);stroke-width:1.8}
+.d{stroke:var(--dir);stroke-width:2.4;fill:none}
+.m{stroke:var(--term);stroke-width:2.2;stroke-dasharray:5 5;fill:none}
+.ah{fill:var(--dir)}
+.defs{position:absolute;width:0;height:0}
+@media(max-width:860px){
+.cols{grid-template-columns:minmax(0,1fr);row-gap:22px}
+main .cols{row-gap:44px}
+article{grid-template-rows:none;grid-row:auto}
+}
+@media print{
+@page{size:1600px 900px;margin:0}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+
+<svg class="defs" aria-hidden="true"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs></svg>
+
+<header class="band"><div class="in"><h1>Como os itens se relacionam no Tainacan</h1></div></header>
+
+<section class="band key" aria-label="Tipos de ligação"><div class="in cols">
+<div>
+<svg viewBox="0 0 150 30" aria-hidden="true"><rect class="box" x="1" y="3" width="36" height="24" rx="3"/><rect class="box" x="113" y="3" width="36" height="24" rx="3"/><path class="d" d="M40 15H110" marker-end="url(#a)"/></svg>
+<h3>Ligação direta</h3><p>Um item aponta para outro, pelo metadado de relacionamento.</p></div>
+<div>
+<svg viewBox="0 0 150 30" aria-hidden="true"><path class="m" d="M38 15H112"/><rect class="box" x="1" y="3" width="36" height="24" rx="3"/><rect class="box" x="113" y="3" width="36" height="24" rx="3"/><rect class="pill" x="58" y="6" width="34" height="18" rx="9"/></svg>
+<h3>Termo em comum</h3><p>Dois itens usam o mesmo termo de uma taxonomia.</p></div>
+<div>
+<svg viewBox="0 0 150 30" aria-hidden="true"><rect class="box" x="1" y="3" width="74" height="24" rx="3"/><rect class="box" x="113" y="3" width="36" height="24" rx="3"/><path class="d" d="M83 10H105"/><path class="m" d="M83 20H105"/></svg>
+<h3>No tema Tainacan Interface</h3><p>A coluna “Continue explorando” mostra as ligações diretas, nos dois sentidos, e depois os termos em comum.</p></div>
+</div></section>
+
+<main class="band"><div class="in cols">
+
+<article>
+<div><h2>Vitrine Marcozero</h2><p class="how">Obra ligada a obra parecida</p></div>
+<figure><svg viewBox="0 0 380 292" role="img" aria-label="Cruzador Barroso e Revista naval apontam um para o outro e partilham o termo Transporte marítimo; Cruzador Barroso também aponta para Quintino Bocaiuva">
+<path class="d" d="M158 36H222" marker-start="url(#a)" marker-end="url(#a)"/>
+<path class="d" d="M40 64V234" marker-end="url(#a)"/>
+<path class="m" d="M120 64L170 132M260 64L210 132"/>
+<rect class="box" x="4" y="10" width="151" height="52" rx="4"/><text class="t" x="80" y="33">Cruzador Barroso</text><text class="s" x="80" y="51">pintura, 1897</text>
+<rect class="box" x="225" y="10" width="151" height="52" rx="4"/><text class="t" x="300" y="33">Revista naval</text><text class="s" x="300" y="51">pintura</text>
+<rect class="pill" x="105" y="132" width="170" height="36" rx="18"/><text x="190" y="155">Transporte marítimo</text>
+<rect class="box" x="4" y="236" width="151" height="52" rx="4"/><text class="t" x="80" y="259">Quintino Bocaiuva</text><text class="s" x="80" y="277">pintura</text>
+<text class="l start" x="50" y="210">obras relacionadas</text>
+</svg></figure>
+<div class="num"><b>618 ligações diretas</b><span>entre 226 itens, sempre dentro da mesma coleção</span></div>
+<div class="fact"><h3>Quem cria</h3><p>Um script, antes da importação. Ele compara autor, tema, lugar ou classificação e grava até 4 itens próximos.</p></div>
+<div class="fact"><h3>Onde aparece</h3><p>Na ficha e na constelação 3D do plugin Acervo em Cena, que também sugere itens por termo e década.</p></div>
+</article>
+
+<article>
+<div><h2>BNB e BPB</h2><p class="how">Livro ligado à ficha do autor</p></div>
+<figure><svg viewBox="0 0 380 292" role="img" aria-label="A metamorfose e Desista! apontam para a ficha de Peter Kuper; A metamorfose também é tradução de Die Verwandlung, que não está no acervo">
+<path class="d" d="M120 64L164 128" marker-end="url(#a)"/><path class="d" d="M260 64L216 128" marker-end="url(#a)"/>
+<path class="d" d="M40 64V234" marker-end="url(#a)"/>
+<rect class="box" x="4" y="10" width="151" height="52" rx="4"/><text class="t" x="80" y="33">A metamorfose</text><text class="s" x="80" y="51">livro, 2004</text>
+<rect class="box" x="225" y="10" width="151" height="52" rx="4"/><text class="t" x="300" y="33">Desista!</text><text class="s" x="300" y="51">livro, 2008</text>
+<text class="l start" x="250" y="104">autoria</text>
+<rect class="auth" x="105" y="130" width="170" height="52" rx="4"/><text class="t on" x="190" y="153">Kuper, Peter</text><text class="on sm" x="190" y="171">ficha de autoridade</text>
+<rect class="out" x="4" y="236" width="151" height="52" rx="4"/><text class="t" x="80" y="259">Die Verwandlung</text><text class="s" x="80" y="277">fora do acervo</text>
+<text class="l start" x="50" y="214">tradução de</text>
+</svg></figure>
+<div class="num"><b>69 mil na BNB, 42 mil na BPB</b><span>ligações diretas, para 46.030 e 28.665 obras</span></div>
+<div class="fact"><h3>Quem cria</h3><p>A migração do catálogo MARC e, depois, o catalogador. O TainacanBiblio guarda o tipo: tradutor, série, tradução de.</p></div>
+<div class="fact"><h3>Onde aparece</h3><p>No quadro “Relações desta obra”, do TainacanBiblio, e na coluna “Continue explorando”, do tema Interface.</p></div>
+</article>
+
+<article>
+<div><h2>Orquestra do Teatro Nacional</h2><p class="how">Grade ligada às partes; partitura e concerto, pelo compositor</p></div>
+<figure><svg viewBox="0 0 380 292" role="img" aria-label="As partes e a grade do Concerto de Brandemburgo nº 5 apontam uma para a outra; ambas e o programa da Missa em si menor usam o termo Bach">
+<path class="d" d="M158 36H222" marker-start="url(#a)" marker-end="url(#a)"/>
+<path class="m" d="M120 64L170 132M260 64L210 132M190 170V234"/>
+<rect class="box" x="4" y="10" width="151" height="52" rx="4"/><text class="t" x="80" y="33">Brandenburg nº 5</text><text class="s" x="80" y="51">partes, caixa 024</text>
+<rect class="box" x="225" y="10" width="151" height="52" rx="4"/><text class="t" x="300" y="33">Brandenburg nº 5</text><text class="s" x="300" y="51">grade, caixa M003</text>
+<rect class="pill" x="105" y="132" width="170" height="36" rx="18"/><text x="190" y="155">Bach, J. S.</text>
+<rect class="box" x="105" y="236" width="170" height="52" rx="4"/><text class="t" x="190" y="259">Missa em si menor</text><text class="s" x="190" y="277">programa, 21/9/1985</text>
+</svg></figure>
+<div class="num"><b>2.416 partituras ligadas</b><span>de 4.791; 241 dos 917 programas têm compositor identificado</span></div>
+<div class="fact"><h3>Quem cria</h3><p>Um script, antes da importação. Ele lê a caixa citada na ficha ou encontra a mesma obra do mesmo compositor.</p></div>
+<div class="fact"><h3>Onde aparece</h3><p>Na ficha do tema próprio da orquestra: material relacionado, mesma caixa, outras obras do compositor e concertos.</p></div>
+</article>
+
+</div></main>
+<footer class="band"><div class="in">Dados dos sites em 2 de dezembro de 2026, só itens publicados. Os exemplos são itens reais; o das bibliotecas é da BNB.</div></footer>
