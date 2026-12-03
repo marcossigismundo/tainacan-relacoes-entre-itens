@@ -29,7 +29,7 @@ pres.defineSlideMaster({
 });
 
 pres.addSection({ title: 'Infográfico' });
-const s = pres.addSlide({ masterName: 'Infografico', sectionTitle: 'Infográfico' });
+let s = pres.addSlide({ masterName: 'Infografico', sectionTitle: 'Infográfico' });
 s.addText('Como o tema escolhe o que sugerir ao leitor', { placeholder: 'title' });
 s.addText('Na página de um item, a coluna “Continue explorando” reúne sugestões em três etapas, nesta ordem.', { placeholder: 'intro' });
 
@@ -86,21 +86,24 @@ s.addText('Interação professor aluno', {
   fontSize: 13, color: C.text1, fill: { color: C.background1 }, line: { color: C.accent2, width: 1.5 }, objectName: 'Termo em comum',
 });
 
-// Regras que valem para as três etapas
-s.addShape(pres.ShapeType.rect, { x: 0, y: 5.8, w: 13.333, h: 1.7, fill: { color: C.background2 }, objectName: 'Fundo das regras' });
-[
+// Faixa do rodapé: quatro regras e a fonte
+const rules = (list) => {
+  s.addShape(pres.ShapeType.rect, { x: 0, y: 5.8, w: 13.333, h: 1.7, fill: { color: C.background2 }, objectName: 'Fundo das regras' });
+  list.forEach(([h, t], i) => {
+    const w = 2.75;
+    text([
+      { text: h, options: { bold: true, fontSize: 16, color: C.text1, breakLine: true } },
+      { text: t, options: { fontSize: 14, color: C.text2 } },
+    ], 0.6 + i * (w + 0.377), 6.0, w, 0.8, {}, `Regra: ${h}`);
+  });
+  text('Exemplos reais do catálogo da Biblioteca Pública de Brasília, em dezembro de 2026. Tema Tainacan Interface 2.20.2.', 0.6, 7.02, 12.13, 0.22, { fontSize: 11, color: C.text2 }, 'Fonte');
+};
+rules([
   ['Sem repetição', 'Um item já sugerido não volta em outro grupo.'],
   ['Só o que é público', 'Rascunhos e coleções privadas ficam de fora.'],
   ['Sem página vazia', 'Se não houver ligação, mostra outros itens da coleção.'],
   ['Ajustável', 'A equipe define a ordem, os grupos e a quantidade.'],
-].forEach(([h, t], i) => {
-  const w = 2.75;
-  text([
-    { text: h, options: { bold: true, fontSize: 16, color: C.text1, breakLine: true } },
-    { text: t, options: { fontSize: 14, color: C.text2 } },
-  ], 0.6 + i * (w + 0.377), 6.0, w, 0.8, {}, `Regra: ${h}`);
-});
-text('Exemplos reais do catálogo da Biblioteca Pública de Brasília, em dezembro de 2026. Tema Tainacan Interface 2.20.2.', 0.6, 7.02, 12.13, 0.22, { fontSize: 11, color: C.text2 }, 'Fonte');
+]);
 
 s.addNotes(`Abertura: quando o leitor abre um item, o tema monta ao lado uma coluna de sugestões. A escolha segue três etapas.
 
@@ -113,6 +116,58 @@ s.addNotes(`Abertura: quando o leitor abre um item, o tema monta ao lado uma col
 Se perguntarem: o padrão é até 6 itens por grupo e até 2 termos. A ordem mostrada é a padrão; a equipe pode pôr os termos antes das ligações.
 
 Fecho: a qualidade das sugestões depende da catalogação. Ligação cadastrada e termo específico geram sugestão boa.`);
+
+// ---------------------------------------------------------------- slide 2: ida e volta
+s = pres.addSlide({ masterName: 'Infografico', sectionTitle: 'Infográfico' });
+s.addText('Uma ligação, vista dos dois lados', { placeholder: 'title' });
+s.addText('A equipe preenche o campo Autor no livro. Cada página mostra o outro lado dessa mesma ligação.', { placeholder: 'intro' });
+
+const PW = 5.2;
+const page = (x, head, item, field, fieldOn, group, other, why) => {
+  text(head, x, 1.8, PW, 0.36, { fontSize: 20, bold: true, color: C.text1, valign: 'middle' }, head);
+  s.addShape(pres.ShapeType.roundRect, { x, y: 2.28, w: PW, h: 2.3, rectRadius: 0.06, fill: { color: C.background1 }, line: { color: C.accent4, width: 1 }, objectName: `Moldura: ${head}` });
+  box(item, 'item aberto', x + 0.2, 2.5, 2.2, 0.8, true, `Aberto: ${item}`);
+  text(field, x + 0.2, 3.5, 2.2, 0.85, { fontSize: 14, color: fieldOn ? C.accent1 : C.text2 }, `Ficha: ${head}`);
+  line(x + 2.62, 2.5, x + 2.62, 4.36, { color: C.accent4, width: 0.75 }, `Divisa: ${head}`);
+  text('Continue explorando', x + 2.84, 2.48, 2.2, 0.28, { fontSize: 14, bold: true, color: C.text1 }, `Coluna: ${head}`);
+  text(group, x + 2.84, 2.84, 2.2, 0.56, { fontSize: 14, color: C.text2, valign: 'bottom' }, `Grupo: ${group}`);
+  box(other, 'sugerido', x + 2.84, 3.52, 2.16, 0.8, false, `Sugerido: ${other}`);
+  text(why, x, 4.74, PW, 0.84, { fontSize: 15, color: C.text1 }, `Explicação: ${head}`);
+};
+const X2 = 12.73 - PW;
+page(0.6, 'O leitor está no livro', 'A motivação em sala de aula',
+  [{ text: 'Autor: Tapia, Jesús Alonso', options: { bold: true, breakLine: true } }, { text: 'campo preenchido pela equipe' }], true,
+  'Autor', 'Tapia, Jesús Alonso',
+  'Ida: o tema lê o campo Autor do próprio livro e mostra a pessoa.');
+page(X2, 'O leitor está no autor', 'Tapia, Jesús Alonso', 'Nenhum campo desta ficha menciona o livro', false,
+  'Citam este item em “Autor”', 'A motivação em sala de aula',
+  'Volta: o tema procura os itens que têm esta pessoa no campo Autor e mostra o livro.');
+// Navegação do leitor entre as duas páginas
+const nav = (a, b, y, t) => {
+  line(a, y, b, y, { color: C.text1, endArrowType: 'triangle' }, `Navegação: ${t}`);
+  text(t, 0.6 + PW + 0.1, y - 0.32, 1.53, 0.26, { fontSize: 13, color: C.text1, align: 'center' }, `Rótulo: ${t}`);
+};
+nav(0.6 + PW + 0.15, X2 - 0.15, 3.15, 'abre o autor');
+nav(X2 - 0.15, 0.6 + PW + 0.15, 3.95, 'volta ao livro');
+
+rules([
+  ['Cadastra-se uma vez', 'Um novo livro do autor entra na página dele sem editar a ficha.'],
+  ['Corrige-se em um lugar', 'Trocar o autor no livro atualiza as duas páginas.'],
+  ['A volta pode crescer', 'Mostra até 6 itens; “Ver todos” abre a lista completa.'],
+  ['Depende do campo', 'Ele precisa estar configurado para exibir itens relacionados.'],
+]);
+
+s.addNotes(`Ideia central: a ligação é uma só e fica gravada no livro. O que muda é a página em que o leitor está. O tema mostra sempre o outro lado.
+
+No livro: o grupo se chama "Autor", porque a pessoa sugerida é o autor deste livro.
+
+No autor: o grupo se chama "Citam este item em 'Autor'", porque os itens sugeridos têm esta pessoa no campo Autor. Ninguém escreveu nada sobre o livro na ficha do Tapia.
+
+Na prática: um livro cita poucas pessoas, mas um autor pode ser citado por dezenas de livros. Por isso a lista da volta pode ser longa.
+
+Se perguntarem o que acontece quando os dois itens se citam: cada um aparece uma vez só na página do outro, no grupo "Citam este item", porque a coluna não repete sugestões.
+
+Se perguntarem sobre a configuração: sem a opção de exibir itens relacionados no campo, só a ida aparece. Na BNB e na BPB, todos os campos de autoria estão com ela ligada.`);
 
 (async () => {
   const out = path.join(__dirname, '..', 'como-o-tema-sugere-itens.pptx');

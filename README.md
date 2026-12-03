@@ -4,10 +4,12 @@ Infográficos para apresentação, com exemplos reais.
 
 | Arquivo | O que mostra |
 |---|---|
-| [como-o-tema-sugere-itens.pptx](como-o-tema-sugere-itens.pptx) | Como a coluna "Continue explorando", do tema Tainacan Interface, escolhe o que sugerir. Um slide editável, com roteiro de fala nas anotações. |
+| [como-o-tema-sugere-itens.pptx](como-o-tema-sugere-itens.pptx) | Como a coluna "Continue explorando", do tema Tainacan Interface, escolhe o que sugerir. Slide 1: as três etapas. Slide 2: a ida e a volta da mesma ligação. Editável, com roteiro de fala nas anotações. |
 | [visao-geral/](visao-geral/) | Como os itens se ligam na Vitrine Marcozero, na BNB e BPB e no acervo da Orquestra do Teatro Nacional (PDF, PNG e HTML). |
 
 ![Como o tema escolhe o que sugerir ao leitor](como-o-tema-sugere-itens.png)
+
+![Uma ligação, vista dos dois lados](ida-e-volta.png)
 
 ## Base
 
@@ -16,4 +18,4 @@ Infográficos para apresentação, com exemplos reais.
 
 ## Gerar de novo
 
-O slide pode ser editado direto no PowerPoint. Para refazer por código: `npm install pptxgenjs` e `node gerador/gerar.js`. O comando substitui o `.pptx`, inclusive edições feitas à mão.
+Os slides podem ser editados direto no PowerPoint. Para refazer por código: `npm install pptxgenjs` e `node gerador/gerar.js`. O comando substitui o `.pptx`, inclusive edições feitas à mão.
